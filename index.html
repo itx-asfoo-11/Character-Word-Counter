@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Character & Words Counter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-violet-600 flex items-center justify-center p-6">
+    <div class="w-full max-w-md">
+      
+      <!-- Header -->
+      <div class="text-center mb-10">
+        <h1 class="title-gradient text-5xl md:text-6xl font-bold tracking-[-0.04em]">
+          Character &amp; Words Counter
+        </h1>
+        <p class="text-white/80 mt-3 text-[17px]">Precise • Elegant • Real-time</p>
+      </div>
+
+      <!-- Main Card -->
+      <div class="card">
+        <!-- Textarea -->
+        <div class="p-7 pb-5">
+          <textarea id="text" 
+            class="textarea w-full h-72 rounded-3xl p-6 text-[17px] leading-relaxed placeholder-white/60 focus:outline-none"
+            placeholder="Start typing or paste your text here..."></textarea>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat">
+            <p class="label">CHARACTERS</p>
+            <p id="charCount" class="value">0</p>
+          </div>
+          <div class="stat border-l border-white/20">
+            <p class="label">WORDS</p>
+            <p id="wordCount" class="value">0</p>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="p-6 pt-5 flex gap-4">
+          <button onclick="clearText()" class="btn-secondary flex-1">
+            <i class="fa-solid fa-trash-can"></i>
+            Clear
+          </button>
+          
+          <button onclick="copyText()" class="btn-primary flex-1">
+            <i class="fa-solid fa-copy"></i>
+            Copy Text
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-white/60 text-sm mt-8">
+        Built with precision • No data stored
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-4 bg-white text-gray-900 rounded-3xl shadow-2xl flex items-center gap-3 font-medium text-base">
+    <i class="fa-solid fa-circle-check text-emerald-500"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
